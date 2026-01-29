@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahrior | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10;
+      --card:#131720;
+      --text:#e6e6e6;
+      --muted:#9aa4b2;
+      --accent:#6cff8d;
+    }
+    [data-theme="light"]{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --accent:#16a34a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:.3s;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    header{
+      position:sticky;top:0;z-index:10;
+      background:rgba(0,0,0,.4);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      max-width:1200px;margin:auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 20px;
+    }
+    .brand{display:flex;gap:12px;align-items:center;font-weight:600}
+    .brand img{width:36px;height:36px;border-radius:8px}
+    .nav button{
+      background:var(--card);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.08);
+      padding:8px 14px;border-radius:8px;cursor:pointer
+    }
+    .menu{display:flex;gap:20px}
+    .menu a{position:relative;font-weight:500;padding:6px 4px}
+    .menu a::after{
+      content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;
+      background:var(--accent);transition:.3s
+    }
+    .menu a:hover::after{width:100%}
+
+    section{max-width:1200px;margin:auto;padding:80px 20px}
+    h2{font-size:32px;margin-bottom:32px}
+
+    .hero{
+      grid-template-columns:1.2fr .8fr;gap:40px;align-items:center
+    }
+    .hero h1{font-size:48px;margin:0 0 16px}
+    .hero p{color:var(--muted);line-height:1.7}
+    .hero img{border-radius:20px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:18px;
+      overflow:hidden;
+      display:flex;flex-direction:column;
+      transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease
+    }
+    .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 20px 40px rgba(0,0,0,.35);
+      border-color:rgba(108,255,141,.6)
+    }
+    
+    .card img{height:180px;object-fit:cover}
+    .card-body{padding:16px;flex:1}
+    .card-body h3{margin:0 0 8px;font-size:18px}
+    .tech{font-size:13px;color:var(--muted)}
+    .actions{display:flex;gap:10px;margin-top:14px}
+    .actions a{
+      flex:1;text-align:center;padding:8px 0;border-radius:8px;font-size:14px
+    }
+    .github{border:1px solid rgba(255,255,255,.12)}
+    .extend{background:var(--accent);color:#052e16;font-weight:600}
+
+    .modal{
+      position:fixed;inset:0;background:rgba(0,0,0,.6);
+      display:none;align-items:center;justify-content:center;padding:20px
+    }
+    .modal.active{display:flex}
+    .modal-box{
+      background:var(--card);max-width:700px;width:100%;
+      border-radius:20px;padding:28px;position:relative
+    }
+    .modal-box h3{margin-top:0}
+    .close{
+      position:absolute;top:16px;right:16px;cursor:pointer;font-size:18px
+    }
+
+    footer{padding:40px 20px;text-align:center;color:var(--muted)}
+
+
+    
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .hero h1{font-size:38px}
+    }
+
+    /* ===== Responsive Modal Fix ===== */
+
+    .modal {
+    padding: 16px;
+    }
+
+    .modal-box {
+    max-height: 70vh;              /* prevents going behind navbar */
+    overflow-y: auto;              /* enables scrolling */
+    }
+
+    /* Sticky close button */
+    .modal-box .close {
+    top: 0;
+    
+    background: var(--card);
+    
+    padding-bottom: 15px;
+    border-radius: 6px;
+    z-index: 5;
+    }
+
+    /* ===== Achievements List Style ===== */
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.achievement-item {
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  background: transparent;
+}
+
+.achievement-item h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.achievement-item .tech {
+  margin-bottom: 6px;
+}
+
+.achievement-item a {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ===== Achievements Hover Effect ===== */
+.achievement-item {
+  position: relative;
+  transition: 
+    background 0.3s ease,
+    transform 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.achievement-item::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.achievement-item:hover {
+  background: rgba(108, 255, 141, 0.06);
+  transform: translateX(6px);
+  padding-left: 26px;
+}
+
+[data-theme="light"] .achievement-item:hover {
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.achievement-item:hover::before {
+  width: 6px;
+}
+
+.achievement-item a {
+  transition: color 0.25s ease;
+}
+
+.achievement-item:hover a {
+  color: var(--accent);
+}
+
+/* ===== Titles List Style ===== */
+.title-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title-item {
+  position: relative;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.title-item::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.title-item:hover {
+  background: rgba(108, 255, 141, 0.06);
+  transform: translateX(6px);
+  padding-left: 26px;
+}
+
+[data-theme="light"] .title-item:hover {
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.title-item:hover::before {
+  width: 6px;
+}
+
+.title-item h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.title-item .tech {
+  margin-bottom: 6px;
+}
+
+.title-item a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  transition: color 0.25s ease;
+}
+
+/* ===== Education Section ===== */
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.education-item {
+  position: relative;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.education-item::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.education-item:hover {
+  background: rgba(108, 255, 141, 0.06);
+  transform: translateX(6px);
+  padding-left: 26px;
+}
+
+[data-theme="light"] .education-item:hover {
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.education-item:hover::before {
+  width: 6px;
+}
+
+.education-item h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.education-meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== Education Timeline (Y-Axis Graph) ===== */
+.education-timeline {
+  position: relative;
+  max-width: 700px;
+  margin: 60px auto;          /* centers it horizontally */
+  padding-left: 40px;
+}
+
+.education-timeline::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 30px;
+  transition: transform 0.3s ease;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -2px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  z-index: 2;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.timeline-content {
+  padding: 14px 18px;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(6px);
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--accent);
+  transform: scale(1.2);
+}
+
+.timeline-item:hover .timeline-content {
+  background: rgba(108, 255, 141, 0.06);
+}
+
+[data-theme="light"] .timeline-item:hover .timeline-content {
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.timeline-content h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.timeline-meta {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.timeline-year {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* ===== Experience Timeline ===== */
+.experience-timeline {
+  position: relative;
+  max-width: 700px;
+  margin: 60px auto;
+  padding-left: 40px;
+}
+
+.experience-timeline::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.experience-item {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 30px;
+  transition: transform 0.3s ease;
+}
+
+.experience-dot {
+  position: absolute;
+  left: -2px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  z-index: 2;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.experience-content {
+  padding: 14px 18px;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.experience-item:hover {
+  transform: translateX(6px);
+}
+
+.experience-item:hover .experience-dot {
+  background: var(--accent);
+  transform: scale(1.2);
+}
+
+.experience-item:hover .experience-content {
+  background: rgba(108, 255, 141, 0.06);
+}
+
+[data-theme="light"] .experience-item:hover .experience-content {
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.experience-year {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.experience-content h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.experience-meta {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* View More Button */
+.experience-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: transform 0.25s ease;
+}
+
+.experience-link:hover {
+  transform: translateX(4px);
+}
+
+/* ===== Contact Me Box ===== */
+.contact-box {
+  max-width: 500px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.contact-box input,
+.contact-box textarea {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.contact-box button {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: #052e16;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.contact-box button:hover {
+  transform: translateY(-2px);
+}
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+
+.theme-toggle .icon {
+  position: absolute;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.theme-toggle .sun {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.theme-toggle .moon {
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+
+body[data-theme="light"] .theme-toggle .sun {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+body[data-theme="light"] .theme-toggle .moon {
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+
+body:not([data-theme="light"]) .theme-toggle .sun {
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+body:not([data-theme="light"]) .theme-toggle .moon {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+#slider{
+  width: 45vw;
+  text-align: center;
+}
+
+.hero{
+  width: 45vw;
+  padding-right: 12px;
+  margin-right: 12px;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--accent);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.slider-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Description as an overlay on the bottom */
+#sliderDescription {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  text-shadow: 0 0 5px rgba(0,0,0,0.7);
+  color: white;
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: bolder;
+  border-radius: 0 0 20px 20px;
+}
+
+.vertical-container{
+  display: flex;
+  flex-direction: row;
+}
+
+
+    @media (max-width: 600px) {
+    .vertical-container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+  }
+
+
+
+      @media (max-width: 600px) {
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+    }
+
+  }
+
+        @media (max-width: 600px) {
+    #slider {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+    }
+
+  }
+
+    #typing-uiux .char {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  #typing-uiux .char.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+
+
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+    .modal-box {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    #modalImage {
+        height: 200px;
+    }
+    }
+    
+
+
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="logo.jpeg" alt="logo">
+      Sahrior
+    </div>
+    <nav class="menu">
+  <a href="#projects">Projects</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#titles">Titles</a>
+  <a href="#education">Education</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact Me</a>
+</nav>
+<button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle">
+  <span class="icon sun">☀️</span>
+  <span class="icon moon">🌙</span>
+</button>
+
+
+    
+  
+</header>
+
+<div class="vertical-container">
+
+<section class="hero">
+  <div>
+    <h2 style="font-size: 1.5rem; font-weight: 600;">
+  Competitive Programmer, Frontend Developer & 
+<span id="typing-uiux" style="display:inline-flex; align-items:center; gap:2px;">
+
+  <span class="char" style="color:#ec4899; font-weight:700;">U</span>
+
+  <span class="char" style="color:#3b82f6; font-weight:700; position:relative;">
+    I
+    <span style="position:absolute; width:16px; height:2px; background:#3b82f6; bottom:-4px; left:-6px;"></span>
+  </span>
+
+  <span class="char" style="color:#10b981; font-weight:700; background:rgba(16,185,129,0.15); border-radius:6px; padding:0 4px;">/</span>
+
+  <span class="char" style="color:#f59e0b; font-weight:700; position:relative;">
+    U
+    <span style="position:absolute; width:6px; height:6px; background:#f59e0b; border-radius:50%; top:-6px; right:-6px;"></span>
+  </span>
+
+  <span class="char" style="color:#8b5cf6; font-weight:700; border-bottom:2px dashed #8b5cf6;">X</span>
+
+  <span style="margin:0 4px;"></span>
+
+  <span class="char" style="color:#ef4444; font-weight:700; position:relative;">
+    D
+    <span style="position:absolute; height:100%; width:2px; background:#ef4444; right:-4px; top:0;"></span>
+  </span>
+
+  <span class="char" style="color:#22c55e; font-weight:700; background:rgba(34,197,94,0.18); border-radius:50%; padding:2px 6px;">e</span>
+
+  <span class="char" style="color:#0ea5e9; font-weight:700; position:relative;">
+    s
+    <span style="position:absolute; width:14px; height:14px; border:2px solid #0ea5e9; border-radius:4px; top:-6px; left:-6px; z-index:-1;"></span>
+  </span>
+
+  <span class="char" style="color:#a855f7; font-weight:700;">i</span>
+  <span class="char" style="color:#f97316; font-weight:700;">g</span>
+
+  <span class="char" style="color:#14b8a6; font-weight:700; text-decoration:underline wavy #14b8a6;">n</span>
+
+  <span class="char" style="color:#eab308; font-weight:700;">e</span>
+  <span class="char" style="color:#f43f5e; font-weight:700;">r</span>
+
+</span>
+</h2>
+
+    <p style="font-size: 0.9rem; font-style: italic;">
+      ICPC Regionalist 2024 • Solved 1500+ problems • Frontend & UI/UX focused developer
+      with strong problem-solving skills and experience converting Figma designs into
+      pixel-perfect web interfaces.
+    </p>
+
+  </div>
+  <!--<img src="sahriorimg.jpg" alt="Sahrior"> -->
+</section>
+
+<section id="slider">
+  <h2>Moments</h2>
+  <div class="slider-container">
+    <img src="slider1.jpg" alt="Slider Image" id="sliderImage" />
+    <p id="sliderDescription" style="margin-top: 12px; font-style: italic; color: #ffffff;">
+      ICPC Regional 2024 in Daffodil International University 
+    </p>
+  </div>
+</section>
+
+
+</div>
+
+
+<section id="achievements">
+  <h2>Achievements</h2>
+
+  <div class="achievement-list">
+
+    <div class="achievement-item">
+      <h3>2nd Runner-Up — AOOP Project Show</h3>
+      <p class="tech">Selected among 113 teams</p>
+      <a href="https://cse.uiu.ac.bd/projects/advanced-object-oriented-programming-laboratory/?rank=2nd-runner-up" target="_blank">View</a>
+    </div>
+
+    <div class="achievement-item">
+      <h3>ICPC Regionalist 2024</h3>
+      <p class="tech">Solved 2 problems</p>
+      <a href="https://www.facebook.com/sah.rior.2024/posts/pfbid02CpzhNk7fEXWnN7qmHG8isHQsY7iiJZkpd9oUCT9uLBJFfJq2Sd3f8CJS8msh1Xzjl" target="_blank">View</a>
+    </div>
+
+    <div class="achievement-item">
+      <h3>Silver Medal — BeatCode 243</h3>
+      <p class="tech">ICPC/IOI Style Contest</p>
+      <a href="https://www.facebook.com/sah.rior.2024/posts/pfbid0VdNNEAm3aSHzFLxdBxkrQMuTK5tZioeFyfgMYLnymZsb4DvBL912NonVrpsZDudhl" target="_blank">View</a>
+    </div>
+
+    <div class="achievement-item">
+      <h3>Finalist — BUBT Innovates Hackathon</h3>
+      <p class="tech">Frontend & UI/UX Designer</p>
+      <a href="https://www.facebook.com/photo.php?fbid=1332915365295356" target="_blank">View</a>
+    </div>
+
+    <div class="achievement-item">
+      <h3>Ranked 33rd — YCPC Grand Finale 2025</h3>
+      <p class="tech">Organized by Phitron</p>
+      <a href="https://www.hackerrank.com/contests/ycpc-grand-finale-2k24/leaderboard/4" target="_blank">View</a>
+    </div>
+
+    <div class="achievement-item">
+      <h3>Champion — CODECLYPSE</h3>
+      <p class="tech">Intra UIU Programming Contest</p>
+      <a href="https://codeforces.com/gym/579729/standings" target="_blank">View</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="titles">
+  <h2>Titles & Competitive Profiles</h2>
+
+  <div class="title-list">
+
+    <div class="title-item">
+      <h3>Codeforces</h3>
+      <p class="tech">Pupil • Max Rating 1235</p>
+      <a href="https://codeforces.com/profile/ZeroPotential" target="_blank">
+        View Profile →
+      </a>
+    </div>
+
+    <div class="title-item">
+      <h3>CodeChef</h3>
+      <p class="tech">2★ Coder • Max Rating 1475</p>
+      <a href="https://www.codechef.com/users/i_code_to_live" target="_blank">
+        View Profile →
+      </a>
+    </div>
+
+    <div class="title-item">
+      <h3>HackerRank</h3>
+      <p class="tech">5★ Problem Solver</p>
+      <a href="https://www.hackerrank.com/profile/sahriorishere" target="_blank">
+        View Profile →
+      </a>
+    </div>
+
+    <div class="title-item">
+      <h3>LeetCode</h3>
+      <p class="tech">Max Rating 1523</p>
+      <a href="https://leetcode.com/u/Sahrior/" target="_blank">
+        View Profile →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section>
+  <h2>UI / UX Projects</h2>
+  <div class="grid">
+
+    <div class="card">
+      <img src="UIUX_Project1.png">
+      <div class="card-body">
+        <h3>CodeQuest (Desktop)</h3>
+        <div class="tech">Figma • Design System • Prototyping</div>
+        <div class="actions">
+          <a class="github" href="https://www.figma.com/design/N2r7LNk1yaISQ5lfD5ZoXf/Code_Quest" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('codequest')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="UIUX_Project4.png">
+      <div class="card-body">
+        <h3>TelemedicineBD (Desktop)</h3>
+        <div class="tech">Figma • Design System • Prototyping</div>
+        <div class="actions">
+          <a class="github" href="https://www.figma.com/design/6j5YqQYcxv9WGTtNbmwCDN/TelemedicineBD?node-id=0-1&t=yEe4hdITJIav1f9W-1" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('TelemedincineBD')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="UIUX_Project2.png">
+      <div class="card-body">
+        <h3>CodeQuest (Mobile)</h3>
+        <div class="tech">Figma • Mobile UX • Auto Layout</div>
+        <div class="actions">
+          <a class="github" href="https://www.figma.com/design/twLird7MUFJ9BrDn3xDDYD/CodeQuest-Mobile" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('codequestmobile')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="UIUX_Project3.png">
+      <div class="card-body">
+        <h3>MediQueue Prototype</h3>
+        <div class="tech">Figma • UI/UX • Workflow Design</div>
+        <div class="actions">
+          <a class="github" href="https://www.figma.com/design/aON3BwrXwQUt9JtVmOUz6s/Hospital-Queue-System" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('mediqueueui')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<section id="projects">
+  <h2>Frontend Projects</h2>
+  <div class="grid">
+
+    <div class="card">
+      <img src="Frontend_Project1.png">
+      <div class="card-body">
+        <h3>Soleverse</h3>
+        <div class="tech">HTML5 • CSS3 • JavaScript</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/soleverse-ecommerce" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('soleverse')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Frontend_Project2.png">
+      <div class="card-body">
+        <h3>Delicious</h3>
+        <div class="tech">HTML5 • CSS3 • Bootstrap 5 • JS</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/Delicious" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('delicious')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Frontend_Project3.png">
+      <div class="card-body">
+        <h3>MediQueue</h3>
+        <div class="tech">HTML5 • CSS3 • JS • PHP • MySQL • Figma</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/MediQueue-Smart-Hospital-Management-system-" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('mediqueue')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Frontend_Project4.png">
+      <div class="card-body">
+        <h3>Outdoors</h3>
+        <div class="tech">HTML5 • CSS3 • JavaScript</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/Full-Responsive-web-page-" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('outdoors')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section>
+  <h2>Full Stack Projects</h2>
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content:flex-start;">
+    <div class="card">
+      <img src="FullStack_Project1.png">
+      <div class="card-body">
+        <h3>Asterra Quest</h3>
+        <div class="tech">JavaFX • Canvas API • CSS • Socket Programming</div>
+        <div class="actions">
+          <a class="github" href="https://drive.google.com/drive/folders/15jJimwUdm27Yg-YbD28W1s4nDND4vAAC" target="_blank">Drive</a>
+          <a class="extend" onclick="openModal('asterra')">Extend</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">✕</span>
+
+    <img id="modalImage" style="
+        width:100%;
+        height:260px;
+        object-fit:cover;
+        border-radius:14px;
+        margin-bottom:18px;
+    ">
+
+    <h3 id="modalTitle"></h3>
+
+    <p id="modalDesc" style="color:var(--muted); line-height:1.7"></p>
+
+    <ul id="modalPoints" style="
+        margin-top:14px;
+        padding-left:18px;
+        line-height:1.7;
+    "></ul>
+
+    <p id="modalTech" class="tech" style="margin-top:16px;"></p>
+    </div>
+
+</div>
+
+<section id="education">
+  <h2 style="text-align:center;">Education</h2>
+
+  <div class="education-timeline">
+
+    <div class="timeline-item">
+      <span class="timeline-dot"></span>
+      <div class="timeline-content">
+        <div class="timeline-year">2023 – 2027</div>
+        <h3>B.Sc. in Computer Science & Engineering (CSE)</h3>
+        <p class="timeline-meta">
+          United International University (UIU) <br>
+          CGPA: <strong>3.50</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="timeline-dot"></span>
+      <div class="timeline-content">
+        <div class="timeline-year">2020 – 2022</div>
+        <h3>Higher Secondary Certificate (HSC)</h3>
+        <p class="timeline-meta">
+          Alamdanga Degree College <br>
+          GPA: <strong>5.00</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="experience">
+  <h2 style="text-align:center;">Experience</h2>
+
+  <div class="experience-timeline">
+
+    <div class="experience-item">
+      <span class="experience-dot"></span>
+
+      <div class="experience-content">
+        <div class="experience-year">Aug 2025 – Present</div>
+
+        <h3>Programming Instructor at OSTiTO</h3>
+
+        <p class="experience-meta">
+          EdTech Platform <br>
+          Teaching programming fundamentals, problem-solving,
+          and competitive programming concepts while creating
+          technical learning content.
+        </p>
+
+        <a 
+          href="https://ostitto.com/author/sahriorshovon/" 
+          target="_blank" 
+          class="experience-link"
+        >
+          View More →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <h2 style="text-align:center;">Contact Me</h2>
+
+  <form class="contact-box" action="contact.php" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+
+    <input type="email" name="email" placeholder="Your Email" required>
+
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+
+
+
+
+
+
+
+
+
+<footer>
+  © 2026 Sahrior • ki obostha mama ? 
+</footer>
+
+
+<script>
+  const body = document.body;
+  document.getElementById('themeToggle').onclick = () => {
+    body.dataset.theme = body.dataset.theme === 'light' ? '' : 'light';
+  };
+
+  const data = {
+    soleverse: {
+      title: "Soleverse",
+      image: "Frontend_Project1.png",
+      desc: "A modern client-side e-commerce website for a sneaker brand inspired by real-world retail platforms.",
+      points: [
+        "Dynamic product cards with multiple color variants",
+        "Seamless product switching using JavaScript",
+        "Clean, minimal, and user-friendly UI",
+        "Fully responsive layout for all screen sizes"
+      ],
+      tech: "HTML5 • CSS3 • JavaScript"
+    },
+
+    delicious: {
+      title: "Delicious",
+      image: "Frontend_Project2.png",
+      desc: "A professional restaurant landing page designed to showcase menus, ambiance, and brand identity.",
+      points: [
+        "Fully responsive design using Bootstrap 5",
+        "Modern hero section and call-to-action layout",
+        "Reusable Bootstrap components",
+        "Optimized for restaurants, cafés, and food chains"
+      ],
+      tech: "HTML5 • CSS3 • Bootstrap 5 • JavaScript"
+    },
+
+    mediqueue: {
+      title: "MediQueue (Web Application)",
+      image: "Frontend_Project3.png",
+      desc: "A smart hospital queue management system aimed at reducing patient waiting time and improving workflow.",
+      points: [
+        "Separate portals for Patients, Doctors, and Admins",
+        "Real-time queue status and management",
+        "Public display system for waiting areas",
+        "Converted Figma designs into responsive UI"
+      ],
+      tech: "HTML5 • CSS3 • JavaScript • PHP • MySQL • Figma"
+    },
+
+    outdoors: {
+      title: "Outdoors",
+      image: "Frontend_Project4.png",
+      desc: "A travel-themed responsive landing page with modern animations and smooth interactions.",
+      points: [
+        "Smooth scrolling and animated navigation bar",
+        "Hero section with explore cards and journals",
+        "Search functionality UI section",
+        "Optimized for desktop and mobile devices"
+      ],
+      tech: "HTML5 • CSS3 • JavaScript"
+    },
+
+    asterra: {
+      title: "Asterra Quest (Desktop Game)",
+      image: "FullStack_Project1.png",
+      desc: "A 2D open-world space shooting game combining entertainment with astronomy education.",
+      points: [
+        "Large open-world solar system map",
+        "Mission-based gameplay with astronomy learning",
+        "Real-time multiplayer battles",
+        "Built-in chat using socket programming"
+      ],
+      tech: "JavaFX • Canvas API • CSS • Socket Programming"
+    },
+
+    codequest: {
+      title: "CodeQuest (Desktop UI/UX)",
+      image: "UIUX_Project1.png",
+      desc: "A desktop-first coding platform prototype focused on gamified algorithm learning.",
+      points: [
+        "Role-based dashboards (Admin, Company, Student)",
+        "Game-based data structure & algorithm learning",
+        "Company-hosted hiring contests",
+        "Scalable design system with components"
+      ],
+      tech: "Figma • UI/UX • Prototyping"
+    },
+
+
+    TelemedincineBD: {
+  title: "Telemedincine BD (Desktop & Web UI/UX)",
+  image: "UIUX_Project4.png",
+  desc: "Telemedincine BD is a comprehensive healthcare platform prototype designed to streamline hospital operations in Bangladesh, combining smart appointment booking, real-time queue management, telemedicine consultations, and secure digital medical records. The design emphasizes usability, accessibility, and visual clarity, ensuring that patients, doctors, and administrators can interact with the system efficiently and confidently. Every interface element is crafted to reduce cognitive load, provide users with control, and follow healthcare-centered UI principles.",
+  points: [
+    "Role-based dashboards for Patients, Doctors, and Admins, providing tailored workflows and minimizing irrelevant information to reduce cognitive load.",
+    "Real-time queue tracking and appointment management that provides clear status feedback, reducing memory load and uncertainty for patients and doctors.",
+    "Telemedicine consultations supporting video, audio, and text, with contextual guidance and easy-to-access controls to keep the user in control of the session.",
+    "Digital prescription management integrated into telemedicine and physical consultations, ensuring clarity, visibility, and minimal steps to complete actions.",
+    "Secure payment integration using bKash, Nagad, and SSLCommerz with clear status messages to maintain transparency and user confidence.",
+    "Centralized patient medical records, designed to reduce cognitive effort for doctors by providing relevant information in context.",
+    "Accessibility features including high-contrast colors, readable typography, touch-friendly buttons, and support for both Bangla and English languages.",
+    "Color-coded status indicators and alerts using a calm healthcare palette (soft blues, greens, and neutral backgrounds) to maintain visual clarity and reduce strain.",
+    "Error prevention mechanisms such as input validation, confirmation dialogs, and intuitive feedback to prevent mistakes and guide recovery.",
+    "Responsive and scalable design, ensuring consistent usability across desktops, tablets, and mobile devices.",
+    "Advanced UI/UX principles applied: user in control (undo/cancel options), reduce memory load (show relevant information in context), visibility of system status, consistency, clarity, and simplicity."
+  ],
+  tech: "Figma • UI/UX • Prototyping • Web Design • Accessibility • Responsive Design"
+},
+
+    codequestmobile: {
+      title: "CodeQuest (Mobile UI/UX)",
+      image: "UIUX_Project2.png",
+      desc: "A mobile-first version of the CodeQuest platform with optimized navigation and flows.",
+      points: [
+        "Mobile-first UX with auto layout",
+        "Gamified learning experience",
+        "Smooth user flow for contests & hiring",
+        "Consistent and reusable design system"
+      ],
+      tech: "Figma • Mobile UX • Auto Layout"
+    },
+
+    mediqueueui: {
+      title: "MediQueue Prototype (UI/UX)",
+      image: "UIUX_Project3.png",
+      desc: "A high-fidelity UI/UX prototype for a smart hospital queue system.",
+      points: [
+        "End-to-end workflow for hospital ecosystem",
+        "Patient, Doctor, Admin, and Public interfaces",
+        "User-centric wireframes and layouts",
+        "Scalable and clean component design"
+      ],
+      tech: "Figma • UI/UX • Workflow Design"
+    }
+  };
+
+  function openModal(key) {
+    const project = data[key];
+
+    document.getElementById("modalTitle").innerText = project.title;
+    document.getElementById("modalDesc").innerText = project.desc;
+    document.getElementById("modalImage").src = project.image;
+    document.getElementById("modalTech").innerText = "Technologies: " + project.tech;
+
+    const list = document.getElementById("modalPoints");
+    list.innerHTML = "";
+    project.points.forEach(point => {
+      const li = document.createElement("li");
+      li.innerText = point;
+      list.appendChild(li);
+    });
+
+    document.getElementById("modal").classList.add("active");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.remove("active");
+  }
+
+
+
+
+  const images = [
+  "slider1.jpg",
+  "slider2.jpg",
+  "slider3.jpg",
+  "slider4.jpg",
+  "slider5.jpg",
+  "slider6.jpg",
+];
+
+const descriptions = [
+  "ICPC Regional 2024 in Daffodil International University",
+  "I Ranked 2nd Runner ups in Advanced Object Oriented Programming lab. Total 113 team participated in  the project show! Taking Prize from our dept head suman ahmed sir",
+  "BeatCode A INTRA University programmin contest hosted by UIU ! Won sliver medal ! It was also my firs onsite contest",
+  "3 team total participted in ICPC Regional 2024",
+  "Teams from UIU(Finalist) at BUBT Innovatex Hackathon",
+  "Team UIU Entropy at ICPC Regional 2024",
+];
+
+let currentIndex = 0;
+const sliderImage = document.getElementById("sliderImage");
+const sliderDescription = document.getElementById("sliderDescription");
+
+function slideShow() {
+  currentIndex = (currentIndex + 1) % images.length;
+  sliderImage.src = images[currentIndex];
+  sliderDescription.textContent = descriptions[currentIndex];
+}
+
+// Change slide every 3 seconds
+setInterval(slideShow, 3000);
+
+const chars = document.querySelectorAll('#typing-uiux .char');
+  let index = 0;
+  let isDeleting = false;
+
+  const typeSpeed = 220;   // slower typing
+  const deleteSpeed = 120;
+  const holdAfterType = 1400;
+  const holdAfterDelete = 600;
+
+  function humanTyping() {
+    if (!isDeleting) {
+      if (index < chars.length) {
+        chars[index].classList.add('show');
+        index++;
+        setTimeout(humanTyping, typeSpeed);
+      } else {
+        setTimeout(() => isDeleting = true, holdAfterType);
+        setTimeout(humanTyping, holdAfterType);
+      }
+    } else {
+      if (index > 0) {
+        index--;
+        chars[index].classList.remove('show');
+        setTimeout(humanTyping, deleteSpeed);
+      } else {
+        isDeleting = false;
+        setTimeout(humanTyping, holdAfterDelete);
+      }
+    }
+  }
+
+  humanTyping();
+
+
+
+</script>
+
+
+
+</body>
+</html>
