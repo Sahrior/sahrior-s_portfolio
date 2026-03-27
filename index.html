@@ -94,12 +94,18 @@
       flex:1;text-align:center;padding:8px 0;border-radius:8px;font-size:14px
     }
     .github{border:1px solid rgba(255,255,255,.12)}
-    .extend{background:var(--accent);color:#052e16;font-weight:600}
+    .extend{background:var(--accent);color:#052e16;font-weight:600;cursor: pointer;}
 
     .modal{
       position:fixed;inset:0;background:rgba(0,0,0,.6);
       display:none;align-items:center;justify-content:center;padding:20px
     }
+
+
+    .modal-box::-webkit-scrollbar {
+      display: none;
+    }
+
     .modal.active{display:flex}
     .modal-box{
       background:var(--card);max-width:700px;width:100%;
@@ -814,6 +820,176 @@ body:not([data-theme="light"]) .theme-toggle .moon {
 </div>
 
 
+
+
+<section>
+  <h2>UI / UX Projects</h2>
+  <div class="grid">
+
+        <div class="card">
+      <img src="UIUX_Project5.png">
+      <div class="card-body">
+        <h3>Nashwa</h3>
+        <div class="tech">Figma • Design System • Prototyping</div>
+        <div class="actions">
+          <a class="Figma" href="https://www.figma.com/design/4ccW2rljIrUKIvQunJlIFh/Final?node-id=0-1&t=K6G60QpigXCzgrIj-1" target="_blank">Figma</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="UIUX_Project1.png">
+      <div class="card-body">
+        <h3>CodeQuest (Desktop)</h3>
+        <div class="tech">Figma • Design System • Prototyping</div>
+        <div class="actions">
+          <a class="Figma" href="https://www.figma.com/design/N2r7LNk1yaISQ5lfD5ZoXf/Code_Quest" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('codequest')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="UIUX_Project4.png">
+      <div class="card-body">
+        <h3>TelemedicineBD (Desktop)</h3>
+        <div class="tech">Figma • Design System • Prototyping</div>
+        <div class="actions">
+          <a class="Figma" href="https://www.figma.com/design/6j5YqQYcxv9WGTtNbmwCDN/TelemedicineBD?node-id=0-1&t=yEe4hdITJIav1f9W-1" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('TelemedincineBD')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="UIUX_Project2.png">
+      <div class="card-body">
+        <h3>CodeQuest (Mobile)</h3>
+        <div class="tech">Figma • Mobile UX • Auto Layout</div>
+        <div class="actions">
+          <a class="Figma" href="https://www.figma.com/design/twLird7MUFJ9BrDn3xDDYD/CodeQuest-Mobile" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('codequestmobile')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="UIUX_Project3.png">
+      <div class="card-body">
+        <h3>MediQueue Prototype</h3>
+        <div class="tech">Figma • UI/UX • Workflow Design</div>
+        <div class="actions">
+          <a class="Figma" href="https://www.figma.com/design/aON3BwrXwQUt9JtVmOUz6s/Hospital-Queue-System" target="_blank">Figma</a>
+          <a class="extend" onclick="openModal('mediqueueui')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<section id="projects">
+  <h2>Frontend Projects</h2>
+  <div class="grid">
+
+
+    <div class="card">
+      <img src="Frontend_Project5.png">
+      <div class="card-body">
+        <h3>MovieApp</h3>
+        <div class="tech">ReactJs</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/movie-rating-app" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('MovieApp')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Frontend_Project1.png">
+      <div class="card-body">
+        <h3>Soleverse</h3>
+        <div class="tech">HTML5 • CSS3 • JavaScript</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/soleverse-ecommerce" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('soleverse')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Frontend_Project2.png">
+      <div class="card-body">
+        <h3>Delicious</h3>
+        <div class="tech">HTML5 • CSS3 • Bootstrap 5 • JS</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/Delicious" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('delicious')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="card">
+      <img src="Frontend_Project4.png">
+      <div class="card-body">
+        <h3>Outdoors</h3>
+        <div class="tech">HTML5 • CSS3 • JavaScript</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/Full-Responsive-web-page-" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('outdoors')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section>
+  <h2>Full Stack Projects</h2>
+
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content:flex-start;">
+
+    <div class="card">
+      <img src="FullStack_Project1.png">
+      <div class="card-body">
+        <h3>Asterra Quest</h3>
+        <div class="tech">JavaFX • Canvas API • CSS • Socket Programming</div>
+        <div class="actions">
+          <a class="github" href="https://drive.google.com/drive/folders/15jJimwUdm27Yg-YbD28W1s4nDND4vAAC" target="_blank">Drive</a>
+          <a class="extend" onclick="openModal('asterra')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Frontend_Project3.png">
+      <div class="card-body">
+        <h3>MediQueue</h3>
+        <div class="tech">HTML5 • CSS3 • JS • PHP • MySQL • Figma</div>
+        <div class="actions">
+          <a class="github" href="https://github.com/Sahrior/MediQueue-Smart-Hospital-Management-system-" target="_blank">GitHub</a>
+          <a class="extend" onclick="openModal('mediqueue')">Extend</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+  </div>
+
+
+  
+
+</section>
+
 <section id="achievements">
   <h2>Achievements</h2>
 
@@ -906,173 +1082,6 @@ body:not([data-theme="light"]) .theme-toggle .moon {
 
 
 
-<section>
-  <h2>UI / UX Projects</h2>
-  <div class="grid">
-
-        <div class="card">
-      <img src="UIUX_Project5.png">
-      <div class="card-body">
-        <h3>Nashwa</h3>
-        <div class="tech">Figma • Design System • Prototyping</div>
-        <div class="actions">
-          <a class="Figma" href="https://www.figma.com/design/4ccW2rljIrUKIvQunJlIFh/Final?node-id=0-1&t=K6G60QpigXCzgrIj-1" target="_blank">Figma</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="UIUX_Project1.png">
-      <div class="card-body">
-        <h3>CodeQuest (Desktop)</h3>
-        <div class="tech">Figma • Design System • Prototyping</div>
-        <div class="actions">
-          <a class="Figma" href="https://www.figma.com/design/N2r7LNk1yaISQ5lfD5ZoXf/Code_Quest" target="_blank">Figma</a>
-          <a class="extend" onclick="openModal('codequest')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="UIUX_Project4.png">
-      <div class="card-body">
-        <h3>TelemedicineBD (Desktop)</h3>
-        <div class="tech">Figma • Design System • Prototyping</div>
-        <div class="actions">
-          <a class="Figma" href="https://www.figma.com/design/6j5YqQYcxv9WGTtNbmwCDN/TelemedicineBD?node-id=0-1&t=yEe4hdITJIav1f9W-1" target="_blank">Figma</a>
-          <a class="extend" onclick="openModal('TelemedincineBD')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="UIUX_Project2.png">
-      <div class="card-body">
-        <h3>CodeQuest (Mobile)</h3>
-        <div class="tech">Figma • Mobile UX • Auto Layout</div>
-        <div class="actions">
-          <a class="Figma" href="https://www.figma.com/design/twLird7MUFJ9BrDn3xDDYD/CodeQuest-Mobile" target="_blank">Figma</a>
-          <a class="extend" onclick="openModal('codequestmobile')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="UIUX_Project3.png">
-      <div class="card-body">
-        <h3>MediQueue Prototype</h3>
-        <div class="tech">Figma • UI/UX • Workflow Design</div>
-        <div class="actions">
-          <a class="Figma" href="https://www.figma.com/design/aON3BwrXwQUt9JtVmOUz6s/Hospital-Queue-System" target="_blank">Figma</a>
-          <a class="extend" onclick="openModal('mediqueueui')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-
-
-<section id="projects">
-  <h2>Frontend Projects</h2>
-  <div class="grid">
-
-
-    <div class="card">
-      <img src="Frontend_Project5.png">
-      <div class="card-body">
-        <h3>MovieApp</h3>
-        <div class="tech">ReactJs</div>
-        <div class="actions">
-          <a class="github" href="https://github.com/Sahrior/movie-rating-app" target="_blank">GitHub</a>
-          <a class="extend" onclick="openModal('mediqueue')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="Frontend_Project1.png">
-      <div class="card-body">
-        <h3>Soleverse</h3>
-        <div class="tech">HTML5 • CSS3 • JavaScript</div>
-        <div class="actions">
-          <a class="github" href="https://github.com/Sahrior/soleverse-ecommerce" target="_blank">GitHub</a>
-          <a class="extend" onclick="openModal('soleverse')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="Frontend_Project2.png">
-      <div class="card-body">
-        <h3>Delicious</h3>
-        <div class="tech">HTML5 • CSS3 • Bootstrap 5 • JS</div>
-        <div class="actions">
-          <a class="github" href="https://github.com/Sahrior/Delicious" target="_blank">GitHub</a>
-          <a class="extend" onclick="openModal('delicious')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-
-
-    <div class="card">
-      <img src="Frontend_Project4.png">
-      <div class="card-body">
-        <h3>Outdoors</h3>
-        <div class="tech">HTML5 • CSS3 • JavaScript</div>
-        <div class="actions">
-          <a class="github" href="https://github.com/Sahrior/Full-Responsive-web-page-" target="_blank">GitHub</a>
-          <a class="extend" onclick="openModal('outdoors')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-
-<section>
-  <h2>Full Stack Projects</h2>
-
-  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content:flex-start;">
-
-    <div class="card">
-      <img src="FullStack_Project1.png">
-      <div class="card-body">
-        <h3>Asterra Quest</h3>
-        <div class="tech">JavaFX • Canvas API • CSS • Socket Programming</div>
-        <div class="actions">
-          <a class="github" href="https://drive.google.com/drive/folders/15jJimwUdm27Yg-YbD28W1s4nDND4vAAC" target="_blank">Drive</a>
-          <a class="extend" onclick="openModal('asterra')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="Frontend_Project3.png">
-      <div class="card-body">
-        <h3>MediQueue</h3>
-        <div class="tech">HTML5 • CSS3 • JS • PHP • MySQL • Figma</div>
-        <div class="actions">
-          <a class="github" href="https://github.com/Sahrior/MediQueue-Smart-Hospital-Management-system-" target="_blank">GitHub</a>
-          <a class="extend" onclick="openModal('mediqueue')">Extend</a>
-        </div>
-      </div>
-    </div>
-
-
-
-
-  </div>
-
-
-  
-
-</section>
 
 <div class="modal" id="modal">
   <div class="modal-box">
@@ -1113,7 +1122,7 @@ body:not([data-theme="light"]) .theme-toggle .moon {
         <h3>B.Sc. in Computer Science & Engineering (CSE)</h3>
         <p class="timeline-meta">
           United International University (UIU) <br>
-          CGPA: <strong>3.50</strong>
+          CGPA: <strong>3.54</strong>
         </p>
       </div>
     </div>
@@ -1239,6 +1248,23 @@ body:not([data-theme="light"]) .theme-toggle .moon {
         "Converted Figma designs into responsive UI"
       ],
       tech: "HTML5 • CSS3 • JavaScript • PHP • MySQL • Figma"
+    },
+
+
+      MovieApp: {
+      title: "MovieAPP",
+      image: "Frontend_Project6.png",
+      desc: "Built a React-based movie application where users can search movies using an external API, add or remove movies from a favorites list, and persist favorite movies using browser local storage.",
+      points: [
+        "Browse and display a list of movies",
+        "View individual movie details using reusable movie card components",
+        "Add movies to a favorites list",
+        "Remove movies from favorites",
+        "Navigate between pages (Home & Favorites) using React Router",
+        "Global state management using React Context API",
+        "Component-based architecture for better code organization"
+      ],
+      tech: "ReactJS, CSS"
     },
 
     outdoors: {
